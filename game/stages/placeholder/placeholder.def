@@ -1,0 +1,86 @@
+; ==========================================================================
+;  PLACEHOLDER STAGE — samsho-demake
+; ==========================================================================
+;  This is scaffolding, not art. It exists so milestone 1 has a stage the
+;  engine can load: a flat 320x240 gradient with a ground band, generated
+;  by tools/make-placeholder-sff.py.
+;
+;  Replace it once the art pipeline is decided (see docs/DESIGN.md).
+;  Nothing in the game should depend on this file's name or layout.
+; ==========================================================================
+
+[Info]
+name = "Placeholder"
+displayName = "Placeholder (no art)"
+versionDate = 2026.12.08
+ikemenVersion = 1.0
+author = "samsho-demake placeholder"
+
+[Camera]
+startX = 0
+startY = 0
+boundLeft = -140
+boundRight = 140
+boundHigh = -40
+boundLow = 0
+tension = 50
+tensionHigh = 120
+tensionLow = 0
+overdrawHigh = 0
+overdrawLow = 0
+startZoom = 1.0
+zoomOut = 0.9
+zoomIn = 1.0
+
+[PlayerInfo]
+p1StartX = -60
+p1StartY = 0
+p1Facing = 1
+p2StartX = 60
+p2StartY = 0
+p2Facing = -1
+leftBound = -400
+rightBound = 400
+
+[Bound]
+screenLeft = 15
+screenRight = 15
+
+[StageInfo]
+zoffset = 190
+autoturn = 1
+resetBG = 1
+localCoord = 320, 240
+xScale = 1
+yScale = 1
+
+[Shadow]
+intensity = 96
+color = 0, 0, 0
+yScale = -0.25
+fade.range = -120, 0
+offset = 0, 0
+
+[Reflection]
+intensity = 0
+color = 0, 0, 0
+yScale = 0.5
+offset = 0, 0
+
+[Music]
+bgMusic =
+bgmVolume = 100
+
+[BGdef]
+spr = placeholder.sff
+debugBG = 0
+
+[BG Background]
+type = normal
+spriteno = 0, 0
+layerno = 0
+start = 0, 0
+delta = 1, 1
+tile = 1, 1
+tileSpacing = 0, 0
+mask = 0
