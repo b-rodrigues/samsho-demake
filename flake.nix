@@ -81,6 +81,7 @@
       runner = pkgs.writeShellScript "samsho-demake-run" ''
         export IKEMEN_ENGINE=${ikemen}
         export GAME_DIR="''${GAME_DIR:-$PWD/game}"
+        export PYTHON=${pkgs.python3}/bin/python3
         exec ${self}/scripts/run.sh "$@"
       '';
     in

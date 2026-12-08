@@ -3,9 +3,10 @@
 
 No hand-made art is in this repo: the only sprite data is this generated flat
 gradient with a ground band, so milestone 1 has something the engine can draw.
-Re-run after editing the palette below:
+Re-run after editing the palette below (an optional argument picks the
+output path; it defaults to the stage folder):
 
-    python3 tools/make-placeholder-sff.py
+    python3 tools/make-placeholder-sff.py [output.sff]
 
 Image format: Elecbyte SFF version 1.0.0.1, one 8-bit indexed sprite whose
 pixels are an RLE-compressed PCX image, as Ikemen GO's SFFv1 reader expects
@@ -33,6 +34,7 @@ File layout, all little-endian:
 """
 
 import struct
+import sys
 from pathlib import Path
 
 WIDTH, HEIGHT = 320, 240
@@ -131,13 +133,12 @@ def build_sff() -> bytes:
 
 
 def main() -> None:
-    out = Path(__file__).resolve().parent.parent / "game/stages/placeholder/placeholder.sff"
+    default = Path(__file__).resolve().parent.parent / "game/stages/placeholder/placeholder.sff"
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else default
     data = build_sff()
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(data)
-    print(
-        f"wrote {out.relative_to(out.parents[3])} "
-        f"({len(data)} bytes, {WIDTH}x{HEIGHT}, 1 sprite, SFF 1.0.0.1)"
-    )
+    print(f"wrote {out} ({len(data)} bytes, {WIDTH}x{HEIGHT}, 1 sprite, SFF 1.0.0.1)")
 
 
 if __name__ == "__main__":
