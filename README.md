@@ -139,7 +139,7 @@ Because the engine's sample characters are still linked in, you can smoke-test
 a match with the stock content while the roster is empty:
 
 ```sh
-./scripts/run.sh -p1 kfm -p2 kfm
+bash ./scripts/run.sh -p1 kfm -p2 kfm
 ```
 
 ## Placeholder content

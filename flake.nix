@@ -82,7 +82,7 @@
         export IKEMEN_ENGINE=${ikemen}
         export GAME_DIR="''${GAME_DIR:-$PWD/game}"
         export PYTHON=${pkgs.python3}/bin/python3
-        exec ${self}/scripts/run.sh "$@"
+        exec ${pkgs.bash}/bin/bash ${self}/scripts/run.sh "$@"
       '';
     in
     {

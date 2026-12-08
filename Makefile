@@ -10,7 +10,7 @@ build: ## Build the pinned Ikemen GO into ./result
 	nix build .#engine
 
 run: ## Assemble the runtime tree and launch the engine
-	./scripts/run.sh
+	bash ./scripts/run.sh
 
 shell: ## Enter the development shell (Go, SDL2, FFmpeg, engine)
 	nix develop
