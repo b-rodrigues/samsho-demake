@@ -44,6 +44,27 @@ is_extended() {
   esac
 }
 
+# The placeholder stage's spritesheet is generated, not committed (see
+# .gitignore). It is byte-for-byte reproducible from its generator.
+ensure_generated_assets() {
+  local sff="$game_dir/stages/placeholder/placeholder.sff"
+  [ -f "$sff" ] && return 0
+  local python=${PYTHON:-}
+  if [ -z "$python" ]; then
+    python=$(command -v python3 || true)
+  fi
+  if [ -n "$python" ]; then
+    echo "==> generating placeholder stage sprite sheet"
+    "$python" "$repo_root/tools/make-placeholder-sff.py" "$sff"
+    return 0
+  fi
+  echo "error: $sff is missing and no python3 was found to generate it" >&2
+  echo "       run this from 'nix develop', or run tools/make-placeholder-sff.py directly" >&2
+  return 1
+}
+
+ensure_generated_assets
+
 mkdir -p "$run_dir"
 
 # Everything the engine ships, linked read-only.

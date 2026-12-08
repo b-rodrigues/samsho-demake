@@ -25,6 +25,12 @@ save/
 config.json
 /*.log
 
+# --- Generated content ---------------------------------------------------
+# The placeholder stage's spritesheet is produced by
+# tools/make-placeholder-sff.py (scripts/run.sh does it on first run), so the
+# repo stays text-only. Regenerate rather than commit it.
+game/stages/placeholder/*.sff
+
 # --- Editors / OS --------------------------------------------------------
 .DS_Store
 *.swp
