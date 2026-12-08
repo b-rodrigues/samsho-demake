@@ -1,0 +1,31 @@
+# --- Nix build outputs -----------------------------------------------------
+/result
+/result-*
+.direnv/
+.envrc
+
+# --- Runtime tree assembled by scripts/run.sh -----------------------------
+# Engine files are symlinked in from the Nix store; this directory is
+# disposable and must never be committed.
+/.run/
+
+# --- Engine binaries and downloads ---------------------------------------
+# The engine is never vendored: it comes from the pinned Nix derivation.
+Ikemen_GO_Linux
+Ikemen_GO_LinuxARM
+Ikemen_GO.exe
+Ikemen_GO_x86.exe
+Ikemen_GO_MacOS*
+Ikemen_GO_v*.zip
+Ikemen-GO/
+/engine/
+
+# --- Engine runtime state (written by the engine at run time) -------------
+save/
+config.json
+/*.log
+
+# --- Editors / OS --------------------------------------------------------
+.DS_Store
+*.swp
+*~
