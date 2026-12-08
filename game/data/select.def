@@ -1,0 +1,23 @@
+; ==========================================================================
+;  samsho-demake — select definition
+; ==========================================================================
+;  This file replaces the engine's data/select.def at run time (see
+;  scripts/run.sh). It lists the game's own roster and stages.
+;
+;  Milestone 1: nothing is playable yet. The engine boots to the default
+;  screenpack with an empty roster on purpose — characters arrive in
+;  milestone 2 (see docs/DESIGN.md).
+;
+;  To add a character later:
+;      charname, stages/stagename/stagename.def
+;  The character folder goes in game/chars/, the stage in game/stages/.
+; ==========================================================================
+
+[Characters]
+; The roster is empty: no real characters exist yet.
+; Example of the shape an entry will take:
+;    kaede, stages/placeholder/placeholder.def
+
+[ExtraStages]
+; Stages available for random select.
+stages/placeholder/placeholder.def
